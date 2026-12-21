@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* Pastel cream, pink and coffee tones, with lilac and green from the ube matcha photo. */
+@theme {
+  --color-cream: #f8f4e9;
+  --color-milk: #fffdf8;
+  --color-blush: #fbe6e1;
+  --color-petal: #f5cbc5;
+  --color-oven: #ef432b;
+  --color-berry: #c2362a;
+  --color-berry-dark: #a32a20;
+  --color-cocoa: #46291f;
+  --color-mocha: #77574a;
+  --color-latte: #ead9c6;
+  --color-ube: #e6daf1;
+  --color-ube-soft: #f2eaf8;
+  --color-matcha: #dfe8c9;
+
+  --font-sans: var(--font-epilogue), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-baskervville), Georgia, serif;
+
+  --shadow-soft: 0 12px 32px -18px rgb(70 41 31 / 0.35);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
+  /* Lock the page behind an open photo */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-cocoa);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-berry);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-petal);
+  }
+}
+
+@utility section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Arched frame for key photos */
+@utility arch {
+  /* Browsers scale these down together, so the lower corners land near 24px */
+  border-radius: 999px 999px 90px 90px;
+}
+
+@keyframes drift {
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+  }
+}
+
+@keyframes steam {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  60% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.drift {
+  animation: drift 7s ease-in-out infinite;
+}
+
+.steam path {
+  stroke-dasharray: 1;
+  animation: steam 6s ease-in-out infinite;
+}
+
+.steam path:nth-child(2) {
+  animation-delay: 0.9s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .drift,
+  .steam path {
+    animation: none;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}

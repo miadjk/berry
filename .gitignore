@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+
+# Original uploads (including the café's logo). The site uses src/assets/photos.
+images/
+# Local editor and packaging files
+.claude/
+*.zip
